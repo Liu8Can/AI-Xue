@@ -268,7 +268,34 @@
   max-w: 100%,
 )
 
+#let guide-sticker-card(img-path, name, nick, img-h: 19mm) = rect(
+  width: 100%,
+  fill: c-card-bg,
+  stroke: 0.6pt + c-gold-light,
+  radius: 3pt,
+  inset: (x: 4pt, y: 5pt),
+)[
+  #align(center)[
+    #image(img-path, height: img-h, fit: "contain")
+    #v(2.5pt)
+    #text(font: f-sans, size: 7.6pt, weight: "bold", fill: c-text)[#name]
+    #linebreak()
+    #text(font: f-sans, size: 6.8pt, fill: c-muted)[#nick]
+  ]
+]
+
 #sub-heading("一、先认识四位海外向导")
+
+#v(2pt)
+#grid(
+  columns: (1fr, 1fr, 1fr, 1fr),
+  column-gutter: 6pt,
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_GP_sticker.png", "ChatGPT 娘", "白龙前辈", img-h: 19mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_CL_sticker.png", "Claude 娘", "小克", img-h: 19mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_GM_sticker.png", "Gemini 娘", "哈基米", img-h: 19mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_GK_sticker.png", "Grok 娘", "黑金双斧", img-h: 19mm),
+)
+#v(4pt)
 
 #p[ChatGPT 娘被称为“白龙前辈”，蓄着淡紫银白长发、长着圆润白龙角。她怀里总抱着《免责声明》《前提条件》《假设边界》三本厚书，对应说话周密、爱用对照排比和主动追问的风格。]
 
@@ -278,20 +305,25 @@
 
 #sub-heading("二、再认识五位本土与生态向导")
 
-#figure-aside(
-  side: "right",
-  fig-width: 46mm,
-  img-path: "../assets/characters_v3_sketch/GLM_fox_teen.png",
-  caption: "GLM 娘：黑白阔耳狐耳、蕾丝眼罩与 [Z] 黑皮书",
-  max-h: 56mm,
-  extra-card: side-note(kind: "相关信息")[
-    社区给模型画形象，是为了把参数规模、长窗口和护栏边界浓缩成好记的视觉特征。
-  ],
-)[
-  #p[DeepSeek 娘外号“蓝色大肥鱼”，蓝发配着小鲸鱼玩偶，对应总参数 671B、单步激活 37B 的混合专家架构，回答前会先摊开一段口语化的 `<think>` 思考草稿。]
-  #p[Kimi 娘戴着银月三棱镜发饰、佩着银色长笛，象征把几十万到两百万字长文拆开精读、再分头协作的能力。]
-  #p[千问大小姐（Qwen 娘）提着折扇和装满小模型的锦囊，代表从手机端 `0.5B` 到百 B 旗舰都齐全的开放权重家族。GLM 娘长着阔耳狐双耳、捧着 `[Z]` 徽记黑皮书，对应学院派底座在代码与工具调用上的积累。]
-  #p[还有小导演（Seedance 娘），扎着紫罗兰渐变高马尾、拿着场记板，代表毫秒级实时语音和画面与声音一起生成的模型。]
+#v(2pt)
+#grid(
+  columns: (1fr, 1fr, 1fr, 1fr, 1fr),
+  column-gutter: 5pt,
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_DS_sticker.png", "DeepSeek 娘", "蓝色大肥鱼", img-h: 17mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_KM_sticker.png", "Kimi 娘", "银月长笛", img-h: 17mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_QW_sticker.png", "Qwen 娘", "千问大小姐", img-h: 17mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_GLM_sticker.png", "GLM 娘", "阔耳狐", img-h: 17mm),
+  guide-sticker-card("../assets/characters_v3_sketch/avatar_SD_sticker.png", "Seedance 娘", "小导演", img-h: 17mm),
+)
+#v(4pt)
+
+#p[DeepSeek 娘外号“蓝色大肥鱼”，蓝发配着小鲸鱼玩偶，对应总参数 671B、单步激活 37B 的混合专家架构，回答前会先摊开一段口语化的 `<think>` 思考草稿。]
+#p[Kimi 娘戴着银月三棱镜发饰、佩着银色长笛，象征把几十万到两百万字长文拆开精读、再分头协作的能力。]
+#p[千问大小姐（Qwen 娘）提着折扇和装满小模型的锦囊，代表从手机端 `0.5B` 到百 B 旗舰都齐全的开放权重家族。GLM 娘长着阔耳狐双耳、捧着 `[Z]` 徽记黑皮书，对应学院派底座在代码与工具调用上的积累。]
+#p[还有小导演（Seedance 娘），扎着紫罗兰渐变高马尾、拿着场记板，代表毫秒级实时语音和画面与声音一起生成的模型。]
+
+#side-note(kind: "相关信息")[
+  社区给模型画形象，是为了把参数规模、长窗口和护栏边界浓缩成好记的视觉特征。
 ]
 
 #sub-heading("三、性格其实是统计指纹：怎么读这本书")
